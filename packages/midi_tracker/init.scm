@@ -20,7 +20,8 @@
 (define *tracker-has-music* (try (begin (import "music") #t) (catch _ #f)))
 
 ;; Load binary SMF (.mid) encoder/decoder
-(let ((smf-path (or (resolve-load-path "packages/midi_tracker/smf_io.scm")
+(let ((smf-path (or (resolve-load-path "smf_io.scm")
+                    (and (package-dir "midi_tracker") (%path-join (package-dir "midi_tracker") "smf_io.scm"))
                     "packages/midi_tracker/smf_io.scm")))
   (load smf-path))
 
