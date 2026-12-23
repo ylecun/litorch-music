@@ -6,6 +6,18 @@ Every module exposes named **audio and control-voltage (CV)** jacks that patch f
 
 ---
 
+## Installation
+
+```bash
+./lipip install modular --sys-deps
+# Or install the entire litorch-music bundle:
+./lipip install gh:ylecun/litorch-music --sys-deps
+```
+
+**Dependencies:** `music` (automatically resolved by `lipip`).
+
+---
+
 ## Signal & CV Conventions
 
 All signals flowing across patch cables are 1D `[N]` `float32` PyTorch `Tensor`s:
@@ -133,7 +145,6 @@ Run the full generative + differentiable sound-matching demo, or launch the inte
 ./litorch examples/music-audio/modular_matrix_gui.scm    # Qt 6 VCS3 / MatrixBrute 12x14 bipolar pin-matrix GUI
 ```
 
-<!-- doc-nav -->
 ---
 
-← Previous: [Real-Time Audio & MIDI](music.md) · [Documentation Index](README.md) · Next: [Neural Music & Jazz](neural_music.md) →
+← Back to [litorch-music README](../../README.md) · Interactive GUI: [`eurorack_gui`](../eurorack_gui/README.md)

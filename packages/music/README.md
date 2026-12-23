@@ -1,13 +1,27 @@
 # Real-Time Music Systems Interface — Audio & MIDI (`packages/music`)
 
-LiTorch provides a low-latency cross-platform audio & MIDI interface wrapped in OOP Scheme by [packages/music](../packages/music/init.scm), automatically dispatching by `(os-platform)`:
-- **Linux**: PipeWire / ALSA PCM + ALSA Sequencer MIDI ([src/music_linux.cpp](../src/music_linux.cpp) → `build/liblitorch_music.so`)
-- **macOS**: CoreAudio + CoreMIDI ([src/music_macos.cpp](../src/music_macos.cpp) → `build/liblitorch_music_macos.so`)
+LiTorch provides a low-latency cross-platform audio & MIDI interface wrapped in OOP Scheme by [packages/music](init.scm), automatically dispatching by `(os-platform)`:
+- **Linux**: PipeWire / ALSA PCM + ALSA Sequencer MIDI ([src/music_linux.cpp](native/music_linux.cpp) → `build/liblitorch_music.so`)
+- **macOS**: CoreAudio + CoreMIDI ([src/music_macos.cpp](native/music_macos.cpp) → `build/liblitorch_music_macos.so`)
 
 Load it with:
 ```scheme
 (import "music")
 ```
+
+---
+
+## Installation
+
+```bash
+./lipip install music --sys-deps
+# Or install the entire litorch-music bundle:
+./lipip install gh:ylecun/litorch-music --sys-deps
+```
+
+**System Requirements:** ALSA audio & MIDI headers on Linux (`libasound2-dev`); native CoreAudio/CoreMIDI on macOS.
+
+---
 
 ## Platform Backends: PipeWire/ALSA (Linux) & CoreAudio/CoreMIDI (macOS)
 On modern Linux desktops (running **PipeWire** + WirePlumber), targeting **ALSA PCM** (`"default"` / `"pipewire"`) and **ALSA Sequencer (`snd_seq`)** gives low latency and zero extra dependencies. On **macOS**, `packages/music` automatically loads the native **CoreAudio** (`AudioUnit` / `HAL`) and **CoreMIDI** backend—built automatically by `bash scripts/setup_macos.sh`—exposing the exact same `AudioOut`, `AudioIn`, `MidiPort`, and `PolySynth` API.
@@ -54,13 +68,12 @@ On modern Linux desktops (running **PipeWire** + WirePlumber), targeting **ALSA 
 ---
 
 ## Example
-Run the included polyphonic synth + MIDI demo ([examples/music-audio/music_synth_demo.scm](../examples/music-audio/music_synth_demo.scm)):
+Run the included polyphonic synth + MIDI demo ([examples/music-audio/music_synth_demo.scm](../../examples/music-audio/music_synth_demo.scm)):
 ```bash
 ./litorch examples/music-audio/music_synth_demo.scm            # plays Am7 -> Dm7 -> G7 -> Cmaj7 via PipeWire/ALSA & MIDI
 ./litorch examples/music-audio/music_synth_demo.scm --midi-in  # play live from any USB MIDI keyboard (patch in qpwgraph/aconnect)
 ```
 
-<!-- doc-nav -->
 ---
 
-← Previous: [raylib 5.5 Game Engine](raylib.md) · [Documentation Index](README.md) · Next: [Differentiable Eurorack](modular.md) →
+← Back to [litorch-music README](../../README.md)
